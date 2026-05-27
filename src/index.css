@@ -2,12 +2,18 @@
 @tailwind components;
 @tailwind utilities;
 
+/* ========================================
+   Custom Utility Classes
+   ======================================== */
 @layer utilities {
   .duration-high {
     @apply transition-all duration-300 ease-in-out;
   }
 }
 
+/* ========================================
+   Animations
+   ======================================== */
 @keyframes spin {
   from {
     transform: rotate(0deg);
@@ -39,6 +45,10 @@
   background-size: 200% 100%;
 }
 
+/* ========================================
+   Global Styles
+   ======================================== */
+
 /* Smooth scroll */
 html {
   scroll-behavior: smooth;
@@ -59,7 +69,9 @@ html {
   @apply outline-2 outline-offset-2 outline-primary rounded-sm;
 }
 
-/* Custom scrollbar styles */
+/* ========================================
+   Custom Scrollbar Styles
+   ======================================== */
 ::-webkit-scrollbar {
   width: 8px;
 }
@@ -86,4 +98,93 @@ html {
 
 .dark ::-webkit-scrollbar-thumb:hover {
   @apply bg-secondary;
+}
+
+/* ========================================
+   Slick Slider Custom Dots
+   ======================================== */
+.slick-dots li button:before {
+  color: #1182c5;
+  opacity: 0.4;
+}
+.slick-dots li.slick-active button:before {
+  color: #1182c5;
+  opacity: 1;
+}
+.dark .slick-dots li button:before {
+  color: #a855f7;
+  opacity: 0.4;
+}
+.dark .slick-dots li.slick-active button:before {
+  color: #a855f7;
+  opacity: 1;
+}
+
+/* ========================================
+   Accessibility: Reduced Motion
+   ======================================== */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  .spin {
+    animation: none;
+  }
+
+  .animate-shimmer {
+    animation: none;
+  }
+
+  [data-aos] {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+
+/* ========================================
+   Print Styles
+   ======================================== */
+@media print {
+  /* Hide non-essential elements when printing */
+  nav,
+  footer,
+  .scroll-to-top,
+  [role="dialog"],
+  .slick-dots,
+  .slick-arrow,
+  button {
+    display: none !important;
+  }
+
+  /* Reset backgrounds and colors for print */
+  body {
+    background: white !important;
+    color: black !important;
+  }
+
+  /* Ensure content is visible */
+  .container {
+    max-width: 100% !important;
+    padding: 0 !important;
+  }
+
+  /* Prevent page breaks inside elements */
+  img,
+  .book-card {
+    page-break-inside: avoid;
+  }
+
+  /* Show links after anchor text */
+  a[href^="http"]::after {
+    content: " (" attr(href) ")";
+    font-size: 0.8em;
+    color: #666;
+  }
 }

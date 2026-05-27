@@ -1,38 +1,57 @@
 import React from "react";
 import Slider from "react-slick";
+import { FaQuoteLeft, FaStar } from "react-icons/fa";
+import SectionTitle from "../ui/SectionTitle";
 
 const testimonialData = [
   {
     id: 1,
-    name: "Victor",
-    text: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Eaque reiciendis inventore iste ratione ex alias quis magni at optio",
-    img: "https://picsum.photos/101/101",
+    name: "Victor Anderson",
+    role: "Avid Reader",
+    text: "This bookstore has transformed my reading habits. The curated selections and personalized recommendations are outstanding. I discover new favorites every week!",
+    initials: "VA",
+    rating: 5,
+    color: "from-primary to-blue-400",
   },
   {
-    id: 1,
+    id: 2,
     name: "Satya Narayan",
-    text: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Eaque reiciendis inventore iste ratione ex alias quis magni at optio",
-    img: "https://picsum.photos/102/102",
+    role: "Book Collector",
+    text: "An incredible collection spanning every genre imaginable. The quality of service and the passion for literature truly sets this store apart from the rest.",
+    initials: "SN",
+    rating: 5,
+    color: "from-secondary to-purple-400",
   },
   {
-    id: 1,
-    name: "Sachin Tendulkar",
-    text: "Lorem ipsum dolor sit amet consectetur adipisicing elit. Eaque reiciendis inventore iste ratione ex alias quis magni at optio",
-    img: "https://picsum.photos/103/103",
+    id: 3,
+    name: "Sarah Mitchell",
+    role: "Literature Professor",
+    text: "As an educator, I appreciate the depth of their academic and literary sections. Fast delivery and excellent condition every single time. Highly recommended!",
+    initials: "SM",
+    rating: 4,
+    color: "from-accent to-orange-400",
+  },
+  {
+    id: 4,
+    name: "James Chen",
+    role: "Science Enthusiast",
+    text: "The science and technology section is phenomenal. I have found rare titles here that I could not locate anywhere else. The staff recommendations are spot on.",
+    initials: "JC",
+    rating: 5,
+    color: "from-green-500 to-teal-400",
   },
 ];
 
 const Testimonial = () => {
-  var settings = {
+  const settings = {
     dots: true,
     arrows: false,
     infinite: true,
-    speed: 500,
-    // slidesToShow: 2,
+    speed: 600,
     slidesToScroll: 1,
     autoplay: true,
-    autoplaySpeed: 2000,
-    cssEase: "linear",
+    autoplaySpeed: 4000,
+    cssEase: "ease-in-out",
     pauseOnHover: true,
     pauseOnFocus: true,
     responsive: [
@@ -49,7 +68,7 @@ const Testimonial = () => {
         settings: {
           slidesToShow: 2,
           slidesToScroll: 1,
-          initialSlide: 2,
+          initialSlide: 1,
         },
       },
       {
@@ -61,61 +80,76 @@ const Testimonial = () => {
       },
     ],
   };
-  return (
-    <>
-      <div data-aos="fade-up" data-aos-duration="300" className="py-10">
-        <div className="container">
-          <div className="text-center mb-20 max-w-[600px] mx-auto">
-            <p className="text-sm bg-clip-text text-transparent bg-gradient-to-r from-primary to-secondary">
-              What our customers say
-            </p>
-            <h1 className="text-3xl font-bold">Testimonial</h1>
-            <p className="text-xs text-gray-400">
-              Lorem ipsum dolor, sit amet consectetur adipisicing elit.
-              Perspiciatis delectus architecto error nesciunt,
-            </p>
-          </div>
-          <div
-            data-aos="zoom-in"
-            data-aos-duration="300"
-            className="grid grid-cols-1 max-w-[600px] mx-auto gap-6"
-          >
-            <Slider {...settings}>
-              {testimonialData.map((data) => {
-                return (
-                  <div className="my-6">
-                    <div
-                      key={data.id}
-                      className=" flex flex-col gap-4 shadow-lg py-8 px-6 mx-4 rounded-xl dark:bg-gray-800 bg-primary/10 relative"
-                    >
-                      <div>
-                        <img
-                          className="rounded-full w-20 h-20"
-                          src={data.img}
-                          alt=""
-                        />
-                      </div>
-                      <div className="flex items-center gap-4">
-                        <div>
-                          <p className="text-gray-500 text-sm">{data.text}</p>
-                          <h1 className="text-xl font-bold text-black/80 dark:text-light">
-                            {data.name}
-                          </h1>
-                        </div>
-                      </div>
 
-                      <p className="text-black/20 text-9xl font-serif absolute top-0 right-0">
-                        ,,
+  return (
+    <section className="py-16 bg-gray-50/50 dark:bg-gray-900/30">
+      <div className="container">
+        <div data-aos="fade-up" data-aos-duration="300">
+          <SectionTitle
+            subtitle="Testimonials"
+            title="What Our Readers Say"
+            description="Hear from our community of passionate readers who have found their next great read with us."
+          />
+        </div>
+
+        <div
+          data-aos="zoom-in"
+          data-aos-duration="400"
+          className="max-w-[800px] mx-auto"
+        >
+          <Slider {...settings}>
+            {testimonialData.map((data) => (
+              <div key={data.id} className="px-3 py-4">
+                <div className="relative bg-white dark:bg-gray-800 rounded-2xl shadow-lg hover:shadow-xl transition-all duration-300 p-6 sm:p-8 border border-gray-100 dark:border-gray-700 overflow-hidden group">
+                  {/* Gradient accent top border */}
+                  <div className={`absolute top-0 left-0 right-0 h-1 bg-gradient-to-r ${data.color}`}></div>
+
+                  {/* Quote icon */}
+                  <div className={`absolute top-4 right-4 text-3xl opacity-10 group-hover:opacity-20 transition-opacity duration-300`}>
+                    <FaQuoteLeft className="text-primary dark:text-secondary" />
+                  </div>
+
+                  {/* Star rating */}
+                  <div className="flex gap-1 mb-4">
+                    {[...Array(5)].map((_, index) => (
+                      <FaStar
+                        key={index}
+                        className={`text-sm ${
+                          index < data.rating
+                            ? "text-yellow-400"
+                            : "text-gray-300 dark:text-gray-600"
+                        }`}
+                      />
+                    ))}
+                  </div>
+
+                  {/* Testimonial text */}
+                  <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed mb-6 min-h-[80px]">
+                    &ldquo;{data.text}&rdquo;
+                  </p>
+
+                  {/* Author section */}
+                  <div className="flex items-center gap-3 pt-4 border-t border-gray-100 dark:border-gray-700">
+                    {/* Avatar with initials */}
+                    <div className={`w-12 h-12 rounded-full bg-gradient-to-br ${data.color} flex items-center justify-center text-white font-bold text-sm shadow-md`}>
+                      {data.initials}
+                    </div>
+                    <div>
+                      <h4 className="font-semibold text-dark dark:text-white text-sm">
+                        {data.name}
+                      </h4>
+                      <p className="text-xs text-gray-500 dark:text-gray-400">
+                        {data.role}
                       </p>
                     </div>
                   </div>
-                );
-              })}
-            </Slider>
-          </div>
+                </div>
+              </div>
+            ))}
+          </Slider>
         </div>
       </div>
-    </>
+    </section>
   );
 };
 

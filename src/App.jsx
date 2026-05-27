@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useState } from "react";
 import Hero from "./components/Hero/Hero";
 import Navbar from "./components/Navbar/Navbar";
 import Services from "./components/Services/Services.jsx";
@@ -10,9 +10,14 @@ import AOS from "aos";
 import "aos/dist/aos.css";
 import OrderPopup from "./components/OrderPopup/OrderPopup.jsx";
 import Books from "./components/BooksSlider/Books.jsx";
+import ScrollToTop from "./components/ui/ScrollToTop";
 
 const App = () => {
-  const [orderPopup, setOrderPopup] = React.useState(false);
+  const [orderPopup, setOrderPopup] = useState(false);
+  const [searchQuery, setSearchQuery] = useState("");
+  const [wishlistItems, setWishlistItems] = useState(() =>
+    JSON.parse(localStorage.getItem("wishlist") || "[]")
+  );
 
   const handleOrderPopup = () => {
     setOrderPopup(!orderPopup);
@@ -29,18 +34,21 @@ const App = () => {
   }, []);
 
   return (
-    <div className="bg-white dark:bg-gray-900 dark:text-white duration-200">
-      <Navbar handleOrderPopup={handleOrderPopup} />
+    <div className="bg-white dark:bg-gray-900 dark:text-white duration-200 pt-[70px]">
+      <Navbar
+        handleOrderPopup={handleOrderPopup}
+        onSearchChange={setSearchQuery}
+        wishlistCount={wishlistItems.length}
+      />
       <Hero handleOrderPopup={handleOrderPopup} />
       <Services handleOrderPopup={handleOrderPopup} />
       <Banner />
-      {/* <CoverBanner /> */}
       <AppStore />
-      {/* <PdfReader /> */}
       <Books />
       <Testimonial />
       <Footer />
       <OrderPopup orderPopup={orderPopup} setOrderPopup={setOrderPopup} />
+      <ScrollToTop />
     </div>
   );
 };

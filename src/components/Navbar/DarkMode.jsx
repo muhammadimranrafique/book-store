@@ -1,14 +1,13 @@
 import React, { useState, useEffect } from "react";
-import darkPng from "../../assets/website/dark-mode-button.png";
-import lightPng from "../../assets/website/light-mode-button.png";
+import { BsSunFill, BsMoonFill } from "react-icons/bs";
 
 const DarkMode = () => {
   const [theme, setTheme] = useState(
     localStorage.getItem("theme") ? localStorage.getItem("theme") : "light"
   );
-  const element = document.documentElement;
 
   useEffect(() => {
+    const element = document.documentElement;
     if (theme === "dark") {
       element.classList.add("dark");
       localStorage.setItem("theme", "dark");
@@ -17,30 +16,23 @@ const DarkMode = () => {
       localStorage.setItem("theme", "light");
     }
   }, [theme]);
+
+  const toggleTheme = () => {
+    setTheme((prev) => (prev === "dark" ? "light" : "dark"));
+  };
+
   return (
-    <>
-      <div className="relative ">
-        <img
-          // src={theme === "dark" ? darkPng : lightPng}
-          src={lightPng}
-          alt="dark"
-          onClick={() =>
-            setTheme((data) => (data === "dark" ? "light" : "dark"))
-          }
-          className={`w-12 cursor-pointer drop-shadow-[1px_1px_1px_rgba(0,0,0,0.1)] transition-all duration-300 absolute right-0 z-10  ${
-            theme === "dark" ? "opacity-0" : "opacity-100"
-          } `}
-        />
-        <img
-          src={darkPng}
-          alt="dark"
-          onClick={() =>
-            setTheme((data) => (data === "dark" ? "light" : "dark"))
-          }
-          className="w-12 cursor-pointer drop-shadow-[1px_1px_2px_rgba(0,0,0,0.5)] duration-300 "
-        />
-      </div>
-    </>
+    <button
+      onClick={toggleTheme}
+      aria-label={theme === "dark" ? "Switch to light mode" : "Switch to dark mode"}
+      className="rounded-full p-2 bg-gray-200 dark:bg-gray-700 transition-all duration-300 hover:scale-110 focus:outline-none focus:ring-2 focus:ring-primary"
+    >
+      {theme === "dark" ? (
+        <BsSunFill className="text-xl text-yellow-400 transition-all duration-300 rotate-0 scale-100" />
+      ) : (
+        <BsMoonFill className="text-xl text-gray-700 transition-all duration-300 rotate-0 scale-100" />
+      )}
+    </button>
   );
 };
 

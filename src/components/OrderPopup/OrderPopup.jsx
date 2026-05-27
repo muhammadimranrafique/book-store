@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useCallback } from "react";
+import React, { useState, useEffect } from "react";
 import { IoCloseOutline } from "react-icons/io5";
 import { FaCheckCircle } from "react-icons/fa";
 
@@ -34,6 +34,18 @@ const OrderPopup = ({ orderPopup, setOrderPopup }) => {
     return () => document.removeEventListener("keydown", handleKeyDown);
   }, [orderPopup, setOrderPopup]);
 
+  // Body scroll lock
+  useEffect(() => {
+    if (orderPopup) {
+      document.body.style.overflow = "hidden";
+    } else {
+      document.body.style.overflow = "auto";
+    }
+    return () => {
+      document.body.style.overflow = "auto";
+    };
+  }, [orderPopup]);
+
   const handleChange = (e) => {
     const { name, value } = e.target;
     setFormData((prev) => ({ ...prev, [name]: value }));
@@ -55,18 +67,15 @@ const OrderPopup = ({ orderPopup, setOrderPopup }) => {
     return newErrors;
   };
 
-  const handleSubmit = useCallback(
-    (e) => {
-      e.preventDefault();
-      const validationErrors = validate();
-      if (Object.keys(validationErrors).length > 0) {
-        setErrors(validationErrors);
-        return;
-      }
-      setSubmitted(true);
-    },
-    [formData]
-  );
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const validationErrors = validate();
+    if (Object.keys(validationErrors).length > 0) {
+      setErrors(validationErrors);
+      return;
+    }
+    setSubmitted(true);
+  };
 
   const handleOverlayClick = (e) => {
     if (e.target === e.currentTarget) {

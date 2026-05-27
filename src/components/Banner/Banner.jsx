@@ -1,69 +1,88 @@
 import React from "react";
-// import BooksStack from "../../assets/website/books-stack.png";
 import BooksStack from "../../assets/website/library.jpg";
-import Vector from "../../assets/vector3.png";
-import { GrSecure } from "react-icons/gr";
-import { IoFastFood } from "react-icons/io5";
-import { GiFoodTruck } from "react-icons/gi";
+import { FaBookOpen, FaShippingFast, FaCreditCard, FaGift } from "react-icons/fa";
+import SectionTitle from "../ui/SectionTitle";
+
+const features = [
+  {
+    icon: FaBookOpen,
+    title: "Quality Books",
+    subtitle: "Hand-curated collection of bestsellers and hidden gems from renowned publishers.",
+    bgColor: "bg-violet-100 dark:bg-violet-900/30",
+    iconColor: "text-violet-600 dark:text-violet-400",
+  },
+  {
+    icon: FaShippingFast,
+    title: "Fast Delivery",
+    subtitle: "Free express shipping on orders above $50. Delivered within 2-3 business days.",
+    bgColor: "bg-orange-100 dark:bg-orange-900/30",
+    iconColor: "text-orange-600 dark:text-orange-400",
+  },
+  {
+    icon: FaCreditCard,
+    title: "Secure Payment",
+    subtitle: "Multiple payment options with bank-level encryption for your safety.",
+    bgColor: "bg-green-100 dark:bg-green-900/30",
+    iconColor: "text-green-600 dark:text-green-400",
+  },
+  {
+    icon: FaGift,
+    title: "Gift Cards",
+    subtitle: "Perfect for book lovers. Available in various denominations with custom messages.",
+    bgColor: "bg-yellow-100 dark:bg-yellow-900/30",
+    iconColor: "text-yellow-600 dark:text-yellow-400",
+  },
+];
 
 const Banner = () => {
-  const bgImage = {
-    backgroundImage: `url(${Vector})`,
-    backgroundPosition: "center",
-    backgroundRepeat: "no-repeat",
-    backgroundSize: "cover",
-    height: "100%",
-    width: "100%",
-  };
   return (
-    <>
-      <div className="min-h-[550px]">
-        <div className="min-h-[550px] flex justify-center items-center backdrop-blur-xl py-12 sm:py-0 ">
-          <div data-aos="slide-up" className="container">
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-6 items-center">
-              {/* Image section */}
-              <div>
-                <img
-                  src={BooksStack}
-                  alt="biryani img"
-                  className="max-w-[400px] h-[350px] w-full mx-auto drop-shadow-[-10px_10px_12px_rgba(0,0,0,1)] object-cover"
-                />
-              </div>
-              {/* text content section */}
-              <div className="flex flex-col justify-center gap-6 sm:pt-0">
-                <h1 className="text-3xl sm:text-4xl font-bold">
-                  Library at your fingertips
-                </h1>
-                <p className="text-sm text-gray-500 tracking-wide leading-5">
-                  Lorem ipsum, dolor sit amet consectetur adipisicing elit.
-                  Eaque reiciendis inventore iste ratione ex alias quis magni at
-                  optio
-                  <br />
-                </p>
-                <div className="flex flex-col gap-4">
-                  <div className="flex items-center gap-4">
-                    <GrSecure className="text-4xl h-12 w-12 shadow-sm p-4 rounded-full bg-violet-100 dark:bg-violet-400" />
-                    <p>Quality Books</p>
+    <section className="py-16">
+      <div className="container">
+        <SectionTitle
+          subtitle="Why Choose Us"
+          title="Your Library, Delivered"
+          description="Experience the joy of reading with our curated collection and seamless service."
+        />
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-8 items-center">
+          {/* Image section */}
+          <div data-aos="fade-right">
+            <img
+              src={BooksStack}
+              alt="Library collection"
+              className="max-w-full h-auto rounded-2xl shadow-2xl ring-4 ring-primary/20 mx-auto"
+            />
+          </div>
+          {/* Features section */}
+          <div className="flex flex-col gap-5">
+            {features.map((feature, index) => {
+              const IconComponent = feature.icon;
+              return (
+                <div
+                  key={index}
+                  className="flex items-start gap-4 p-4 rounded-xl hover:bg-gray-50 dark:hover:bg-gray-800/50 transition-colors duration-200"
+                  data-aos="fade-left"
+                  data-aos-delay={(index + 1) * 100}
+                >
+                  <div
+                    className={`flex-shrink-0 w-12 h-12 rounded-full ${feature.bgColor} flex items-center justify-center`}
+                  >
+                    <IconComponent className={`text-xl ${feature.iconColor}`} />
                   </div>
-                  <div className="flex items-center gap-4">
-                    <IoFastFood className="text-4xl h-12 w-12 shadow-sm p-4 rounded-full bg-orange-100 dark:bg-orange-400" />
-                    <p>Fast Delivery</p>
-                  </div>
-                  <div className="flex items-center gap-4">
-                    <GiFoodTruck className="text-4xl h-12 w-12 shadow-sm p-4 rounded-full bg-green-100 dark:bg-green-400" />
-                    <p>Easy Payment method</p>
-                  </div>
-                  <div className="flex items-center gap-4">
-                    <GiFoodTruck className="text-4xl h-12 w-12 shadow-sm p-4 rounded-full bg-yellow-100 dark:bg-yellow-400" />
-                    <p>Get Offers on Books</p>
+                  <div>
+                    <h3 className="font-semibold text-gray-900 dark:text-white">
+                      {feature.title}
+                    </h3>
+                    <p className="text-sm text-gray-500 dark:text-gray-400 mt-1">
+                      {feature.subtitle}
+                    </p>
                   </div>
                 </div>
-              </div>
-            </div>
+              );
+            })}
           </div>
         </div>
       </div>
-    </>
+    </section>
   );
 };
 

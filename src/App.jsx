@@ -11,16 +11,39 @@ import "aos/dist/aos.css";
 import OrderPopup from "./components/OrderPopup/OrderPopup.jsx";
 import Books from "./components/BooksSlider/Books.jsx";
 import ScrollToTop from "./components/ui/ScrollToTop";
+import { WishlistProvider, useWishlist } from "./context/WishlistContext";
+import FeaturedBooks from "./components/FeaturedBooks/FeaturedBooks";
+import BookDetailModal from "./components/BookDetail/BookDetailModal";
+import Statistics from "./components/Statistics/Statistics";
+import Newsletter from "./components/Newsletter/Newsletter";
+import FAQ from "./components/FAQ/FAQ";
 
-const App = () => {
+const AppContent = () => {
   const [orderPopup, setOrderPopup] = useState(false);
   const [searchQuery, setSearchQuery] = useState("");
-  const [wishlistItems, setWishlistItems] = useState(() =>
-    JSON.parse(localStorage.getItem("wishlist") || "[]")
-  );
+  const [selectedBook, setSelectedBook] = useState(null);
+  const { wishlist, addToWishlist, removeFromWishlist, isInWishlist } =
+    useWishlist();
 
   const handleOrderPopup = () => {
     setOrderPopup(!orderPopup);
+  };
+
+  const handleViewDetails = (book) => {
+    setSelectedBook(book);
+  };
+
+  const handleCloseDetail = () => {
+    setSelectedBook(null);
+  };
+
+  const handleToggleWishlist = (book) => {
+    const bookId = typeof book === "object" ? book.id : book;
+    if (isInWishlist(bookId)) {
+      removeFromWishlist(bookId);
+    } else {
+      addToWishlist(bookId);
+    }
   };
 
   React.useEffect(() => {
@@ -38,18 +61,49 @@ const App = () => {
       <Navbar
         handleOrderPopup={handleOrderPopup}
         onSearchChange={setSearchQuery}
-        wishlistCount={wishlistItems.length}
+        wishlistCount={wishlist.length}
       />
       <Hero handleOrderPopup={handleOrderPopup} />
+      <Statistics />
       <Services handleOrderPopup={handleOrderPopup} />
+      <FeaturedBooks
+        searchQuery={searchQuery}
+        onViewDetails={handleViewDetails}
+        onToggleWishlist={handleToggleWishlist}
+        isInWishlist={isInWishlist}
+      />
       <Banner />
+      <Books
+        searchQuery={searchQuery}
+        onViewDetails={handleViewDetails}
+        onToggleWishlist={handleToggleWishlist}
+        isInWishlist={isInWishlist}
+      />
       <AppStore />
-      <Books />
       <Testimonial />
+      <Newsletter />
+      <FAQ />
       <Footer />
       <OrderPopup orderPopup={orderPopup} setOrderPopup={setOrderPopup} />
+      {selectedBook && (
+        <BookDetailModal
+          book={selectedBook}
+          onClose={handleCloseDetail}
+          onOrder={handleOrderPopup}
+          isInWishlist={isInWishlist(selectedBook.id)}
+          onToggleWishlist={handleToggleWishlist}
+        />
+      )}
       <ScrollToTop />
     </div>
+  );
+};
+
+const App = () => {
+  return (
+    <WishlistProvider>
+      <AppContent />
+    </WishlistProvider>
   );
 };
 
